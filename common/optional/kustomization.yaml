@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - artifactory-oss
   - ingress-ip-discoverer
-  - ingresses
+  # - ingresses
   - postgres
   - tekton
   - tekton-pipelinerun-cleanup/sync.yaml
