@@ -59,3 +59,12 @@ patches:
     target:
       kind: HelmRelease
       name: keycloak
+  - patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./common/overlays/local/oauth/keycloak
+    target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: keycloak
