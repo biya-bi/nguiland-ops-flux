@@ -5,7 +5,7 @@ metadata:
   namespace: ${ENVIRONMENT}
 spec:
   interval: 10m
-  path: ./common/oauth/keycloak/client-provisioner
+  path: ./common/provisioners/keycloak-client-provisioner
   prune: true
   wait: true
   sourceRef:
