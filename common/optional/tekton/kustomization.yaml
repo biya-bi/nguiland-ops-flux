@@ -1,6 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - cicd.yaml
+  - catalog.yaml
   - git-repository.yaml
   - install.yaml
+  - tenant-resources.yaml
+  - triggers.yaml

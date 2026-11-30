@@ -1,13 +1,13 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: tekton-cicd
+  name: tekton-catalog
   namespace: ${ENVIRONMENT}
 spec:
   dependsOn:
     - name: tekton-install
   interval: 10m
-  path: ./cicd
+  path: ./catalog
   prune: true
   sourceRef:
     kind: GitRepository
