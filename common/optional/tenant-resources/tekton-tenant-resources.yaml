@@ -7,14 +7,12 @@ spec:
     matchLabels:
       platform.nguiland.org/tekton: "true"
   resyncPeriod: 10m
+  scope: Namespace
   resources:
     - namespacedItems:
         - apiVersion: batch/v1
           kind: CronJob
           name: pvc-cache-cleanup
-          namespace: tekton-tenant-resources
-        - apiVersion: v1
-          kind: PersistentVolumeClaim
           namespace: tekton-tenant-resources
         - apiVersion: v1
           kind: ServiceAccount
@@ -28,3 +26,26 @@ spec:
           kind: RoleBinding
           name: tekton-pipeline-run-creator
           namespace: tekton-tenant-resources
+    - rawItems:
+        - apiVersion: v1
+          kind: PersistentVolumeClaim
+          metadata:
+            name: maven-local-repo
+          spec:
+            accessModes:
+              - ReadWriteMany
+            storageClassName: rwx-storage
+            resources:
+              requests:
+                storage: 10Gi
+        - apiVersion: v1
+          kind: PersistentVolumeClaim
+          metadata:
+            name: node-local-repo
+          spec:
+            accessModes:
+              - ReadWriteMany
+            storageClassName: rwx-storage
+            resources:
+              requests:
+                storage: 10Gi
