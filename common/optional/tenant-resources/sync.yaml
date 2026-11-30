@@ -1,0 +1,21 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: optional-tenant-resources
+  namespace: ${ENVIRONMENT}
+spec:
+  dependsOn:
+    - name: tenant-resources
+    - name: tekton-tenant-resources
+  interval: 10m
+  path: ./common/optional/tenant-resources
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  postBuild:
+    substituteFrom:
+      - kind: ConfigMap
+        name: env-settings
