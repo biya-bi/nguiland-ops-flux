@@ -22,3 +22,9 @@ spec:
       retries: 3
   values:
     fullnameOverride: forgejo-pat-provisioner
+    forgejo:
+      url: http://${INTERNAL_IMAGE_REGISTRY_HOST}
+      adminSecret:
+        namespace: ${ENVIRONMENT}
+    dockerConfigSecret:
+      registryHost: ${INTERNAL_IMAGE_REGISTRY_HOST}
