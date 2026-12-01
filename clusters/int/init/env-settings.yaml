@@ -5,7 +5,7 @@ metadata:
   namespace: int
 data:
   ENVIRONMENT: int
-  IMAGE_REGISTRY_HOST: int-forgejo.nguiland.org
+  EXTERNAL_IMAGE_REGISTRY_HOST: int-forgejo.nguiland.org
   INTERNAL_IMAGE_REGISTRY_HOST: forgejo-http.int.svc.cluster.local:3000
   INTERNAL_IMAGE_REGISTRY_INSECURE: "true"
   OCI_REGISTRY_INSECURE: "false"

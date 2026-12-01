@@ -5,7 +5,7 @@ metadata:
   namespace: prod
 data:
   ENVIRONMENT: prod
-  IMAGE_REGISTRY_HOST: forgejo.nguiland.org
+  EXTERNAL_IMAGE_REGISTRY_HOST: forgejo.nguiland.org
   INTERNAL_IMAGE_REGISTRY_HOST: forgejo-http.prod.svc.cluster.local:3000
   INTERNAL_IMAGE_REGISTRY_INSECURE: "true"
   OCI_REGISTRY_INSECURE: "false"

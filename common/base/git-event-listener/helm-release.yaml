@@ -24,4 +24,4 @@ spec:
       retries: 3
   values:
     image:
-      repository: ${IMAGE_REGISTRY_HOST}/nguiland/org.nguiland.infra/git-event-listener
+      repository: ${EXTERNAL_IMAGE_REGISTRY_HOST}/nguiland/org.nguiland.infra/git-event-listener
