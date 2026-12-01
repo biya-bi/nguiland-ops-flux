@@ -9,6 +9,7 @@ spec:
   dependsOn:
     - name: oci-registry
     - name: teams-namespaces
+    - name: optional-tenant-resources
   path: ./common/optional/tekton-pipelinerun-cleanup
   prune: true
   sourceRef:
