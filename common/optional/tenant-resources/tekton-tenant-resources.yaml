@@ -22,6 +22,14 @@ spec:
           kind: RoleBinding
           name: tekton-pipeline-runner
           namespace: tekton-tenant-resources
+        - apiVersion: v1
+          kind: ServiceAccount
+          name: tekton-pipelinerun-cleaner
+          namespace: tekton-tenant-resources
+        - apiVersion: rbac.authorization.k8s.io/v1
+          kind: RoleBinding
+          name: tekton-pipelinerun-cleaner
+          namespace: tekton-tenant-resources
         - apiVersion: rbac.authorization.k8s.io/v1
           kind: RoleBinding
           name: tekton-pipeline-run-creator
