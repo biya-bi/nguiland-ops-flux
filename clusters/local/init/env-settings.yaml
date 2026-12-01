@@ -6,6 +6,8 @@ metadata:
 data:
   ENVIRONMENT: local
   IMAGE_REGISTRY_HOST: host.docker.internal:80
+  INTERNAL_IMAGE_REGISTRY_HOST: forgejo-http.local.svc.cluster.local:3000
+  INTERNAL_IMAGE_REGISTRY_INSECURE: "true"
   OCI_REGISTRY_INSECURE: "true"
   KEYCLOAK_HOST: keycloak.127.0.0.1.nip.io
   KEYCLOAK_PORT: "80"

@@ -6,6 +6,8 @@ metadata:
 data:
   ENVIRONMENT: dev
   IMAGE_REGISTRY_HOST: dev-forgejo.nguiland.org
+  INTERNAL_IMAGE_REGISTRY_HOST: forgejo-http.dev.svc.cluster.local:3000
+  INTERNAL_IMAGE_REGISTRY_INSECURE: "true"
   OCI_REGISTRY_INSECURE: "false"
   KEYCLOAK_HOST: dev-keycloak.nguiland.org
   KEYCLOAK_PORT: "443"
