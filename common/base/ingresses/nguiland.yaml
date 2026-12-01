@@ -16,16 +16,6 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: ${ARTIFACTORY_JCR_HOST}
-      http:
-        paths:
-          - backend:
-              service:
-                name: artifactory-jcr
-                port:
-                  number: 8082
-            path: /
-            pathType: Prefix
     - host: ${KEYCLOAK_HOST}
       http:
         paths:
@@ -38,6 +28,5 @@ spec:
             pathType: Prefix
   tls:
     - hosts:
-        - ${ARTIFACTORY_JCR_HOST}
         - ${KEYCLOAK_HOST}
       secretName: nguiland

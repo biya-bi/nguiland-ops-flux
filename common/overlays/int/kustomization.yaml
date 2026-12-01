@@ -21,22 +21,4 @@ patches:
           namespace: ${ENVIRONMENT}
     target:
       kind: HelmRelease
-      name: artifactory-jcr
-  - patch: |-
-      - op: add
-        path: /spec/dependsOn/-
-        value:
-          name: postgres
-          namespace: ${ENVIRONMENT}
-    target:
-      kind: HelmRelease
-      name: artifactory-oss
-  - patch: |-
-      - op: add
-        path: /spec/dependsOn/-
-        value:
-          name: postgres
-          namespace: ${ENVIRONMENT}
-    target:
-      kind: HelmRelease
       name: keycloak

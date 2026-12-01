@@ -5,13 +5,8 @@ metadata:
   namespace: prod
 data:
   ENVIRONMENT: prod
-  ARTIFACTORY_JCR_HOST: jcr.nguiland.org
-  IMAGE_REGISTRY_HOST: jcr.nguiland.org
+  IMAGE_REGISTRY_HOST: forgejo.nguiland.org
   OCI_REGISTRY_INSECURE: "false"
-  ARTIFACTORY_JCR_PORT: "443"
-  ARTIFACTORY_OSS_HOST: ""
-  ARTIFACTORY_OSS_PORT: ""
-  ARTIFACTORY_OSS_SCHEME: ""
   KEYCLOAK_HOST: keycloak.nguiland.org
   KEYCLOAK_PORT: "443"
   KEYCLOAK_SCHEME: https

@@ -7,7 +7,7 @@ spec:
   interval: 10m
   timeout: 10m
   dependsOn:
-    - name: artifactory-jcr
+    - name: forgejo
   path: ./common/base/oci-registry
   prune: true
   wait: true

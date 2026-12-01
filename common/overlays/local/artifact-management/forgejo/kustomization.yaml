@@ -6,6 +6,20 @@ resources:
 
 patches:
   - patch: |-
+      - op: add
+        path: /spec/values/ingress/hosts/-
+        value:
+          host: host.docker.internal
+          paths:
+            - path: /
+              pathType: Prefix
+              port: http
+    target:
+      group: helm.toolkit.fluxcd.io
+      version: v2
+      kind: HelmRelease
+      name: forgejo
+  - patch: |-
       - op: replace
         path: /spec/values/ingress/tls/0/secretName
         value: forgejo-tls

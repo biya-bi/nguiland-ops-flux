@@ -5,7 +5,7 @@ metadata:
   namespace: ${ENVIRONMENT}
 spec:
   type: oci
-  url: oci://${IMAGE_REGISTRY_HOST}/docker-local
+  url: oci://${IMAGE_REGISTRY_HOST}/nguiland
   insecure: ${OCI_REGISTRY_INSECURE}
   interval: 5m
   secretRef:

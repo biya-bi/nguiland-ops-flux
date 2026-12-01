@@ -8,7 +8,7 @@ spec:
   releaseName: tekton-pipelinerun-cleanup
   targetNamespace: cicd
   dependsOn:
-    - name: artifactory-jcr
+    - name: forgejo
       namespace: ${ENVIRONMENT}
   chart:
     spec:
