@@ -11,7 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: GitRepository
-    name: nguiland-ops-tekton
+    name: ops-cicd-tekton
   postBuild:
     substituteFrom:
       - kind: ConfigMap

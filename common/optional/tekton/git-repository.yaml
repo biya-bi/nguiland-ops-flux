@@ -1,7 +1,7 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
-  name: nguiland-ops-tekton
+  name: ops-cicd-tekton
   namespace: ${ENVIRONMENT}
 spec:
   interval: 1m0s
@@ -9,4 +9,4 @@ spec:
     branch: develop
   secretRef:
     name: ssh-credentials
-  url: ssh://github.com/biya-bi/nguiland-ops-tekton.git
+  url: ssh://github.com/nguiland/ops-cicd-tekton.git
