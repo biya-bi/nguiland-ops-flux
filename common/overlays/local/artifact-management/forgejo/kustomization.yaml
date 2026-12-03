@@ -28,3 +28,12 @@ patches:
       version: v2
       kind: HelmRelease
       name: forgejo
+  - patch: |-
+      - op: add
+        path: /spec/values/ingress/annotations/nginx.ingress.kubernetes.io~1ssl-redirect
+        value: "false"
+    target:
+      group: helm.toolkit.fluxcd.io
+      version: v2
+      kind: HelmRelease
+      name: forgejo
