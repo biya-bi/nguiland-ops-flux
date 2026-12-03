@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ../../artifact-management/forgejo/sync.yaml
   - ../../base
-  - policies/add-forgejo-token-realm-hostalias.yaml
+  - dns/coredns.yaml
   - ../../optional
   - ../../certificates/sync.yaml
   - ../../databases/postgres/sync.yaml
