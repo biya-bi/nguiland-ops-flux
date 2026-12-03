@@ -27,5 +27,5 @@ spec:
       adminSecret:
         namespace: ${ENVIRONMENT}
     dockerConfigSecret:
-      namespace: ${ENVIRONMENT}
+      namespace: platform
       registryHost: ${EXTERNAL_IMAGE_REGISTRY_HOST}
