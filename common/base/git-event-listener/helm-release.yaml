@@ -2,19 +2,22 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: git-event-listener
-  namespace: ${ENVIRONMENT}
+  namespace: platform
 spec:
+  releaseName: git-event-listener
+  targetNamespace: platform
   interval: 10m
   dependsOn:
     - name: forgejo
       namespace: ${ENVIRONMENT}
   chart:
     spec:
-      chart: charts/nguiland/git-event-listener
+      chart: platform/charts/git-event-listener
       version: 0.1.0
       sourceRef:
         kind: HelmRepository
         name: oci-registry
+        namespace: ${ENVIRONMENT}
       interval: 10m
   install:
     remediation:
@@ -24,4 +27,4 @@ spec:
       retries: 3
   values:
     image:
-      repository: ${EXTERNAL_IMAGE_REGISTRY_HOST}/nguiland/org.nguiland.infra/git-event-listener
+      repository: ${EXTERNAL_IMAGE_REGISTRY_HOST}/platform/apps/git-event-listener
