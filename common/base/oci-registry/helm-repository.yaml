@@ -9,4 +9,4 @@ spec:
   insecure: ${OCI_REGISTRY_INSECURE}
   interval: 5m
   secretRef:
-    name: docker-config
+    name: forgejo-docker-config
