@@ -1,0 +1,36 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: add-forgejo-token-realm-hostalias
+  annotations:
+    policies.kyverno.io/title: Add Forgejo token realm host alias
+    policies.kyverno.io/category: Deployment
+    policies.kyverno.io/subject: Deployment
+spec:
+  rules:
+    - name: add-forgejo-token-realm-hostalias
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+              namespaces:
+                - flux-system
+              selector:
+                matchLabels:
+                  app.kubernetes.io/component: source-controller
+      context:
+        - name: ingressControllerIP
+          apiCall:
+            method: GET
+            urlPath: /api/v1/namespaces/local/configmaps/ingress-controller-vars
+            jmesPath: data.INGRESS_CONTROLLER_IP
+      mutate:
+        patchStrategicMerge:
+          spec:
+            template:
+              spec:
+                hostAliases:
+                  - ip: "{{ ingressControllerIP }}"
+                    hostnames:
+                      - forgejo.127.0.0.1.nip.io
