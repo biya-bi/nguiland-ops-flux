@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ../../artifact-management/forgejo/sync.yaml
   - ../../base
+  - policies/add-forgejo-token-realm-hostalias.yaml
   - ../../optional
   - ../../certificates/sync.yaml
   - ../../databases/postgres/sync.yaml
@@ -40,3 +41,12 @@ patches:
       version: v1
       kind: Kustomization
       name: forgejo
+  - patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./common/overlays/local/oci-registry
+    target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: oci-registry
