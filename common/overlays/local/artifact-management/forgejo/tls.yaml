@@ -13,6 +13,7 @@ spec:
     rotationPolicy: Always
   dnsNames:
     - forgejo.127.0.0.1.nip.io
+    - host.docker.internal
   usages:
     - digital signature
     - key encipherment

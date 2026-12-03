@@ -23,6 +23,9 @@ patches:
       - op: replace
         path: /spec/values/ingress/tls/0/secretName
         value: forgejo-tls
+      - op: add
+        path: /spec/values/ingress/tls/0/hosts/-
+        value: host.docker.internal
     target:
       group: helm.toolkit.fluxcd.io
       version: v2
