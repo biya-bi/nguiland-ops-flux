@@ -10,7 +10,6 @@ resources:
   - oci-registry/sync.yaml
   - policies
   - projects
-  - providers
   - sops-age
   - teams
   - tenant-resources/sync.yaml
