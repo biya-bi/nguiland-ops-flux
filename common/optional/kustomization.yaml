@@ -4,3 +4,4 @@ resources:
   - tekton
   - tekton-pipelinerun-cleanup/sync.yaml
   - tenant-resources/sync.yaml
+  - trust
