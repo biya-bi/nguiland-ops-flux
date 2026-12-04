@@ -27,4 +27,4 @@ spec:
       retries: 3
   values:
     image:
-      repository: ${EXTERNAL_IMAGE_REGISTRY_HOST}/platform/apps/git-event-listener
+      repository: ${IMAGE_REGISTRY_HOST}/platform/apps/git-event-listener
