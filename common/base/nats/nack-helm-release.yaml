@@ -2,7 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: nack
-  namespace: ${ENVIRONMENT}
+  namespace: platform
 spec:
   interval: 10m
   timeout: 10m
@@ -17,6 +17,7 @@ spec:
         name: nats
       interval: 5m
   releaseName: nack
+  targetNamespace: platform
   install:
     remediation:
       retries: 3
@@ -36,4 +37,4 @@ spec:
     jetstream:
       enabled: true
       nats:
-        url: nats://nats.${ENVIRONMENT}.svc.cluster.local:4222
+        url: nats://nats.platform.svc.cluster.local:4222
