@@ -28,4 +28,6 @@ spec:
         namespace: ${ENVIRONMENT}
     dockerConfigSecret:
       namespace: platform
+      additionalNamespaces:
+        - ${ENVIRONMENT}
       registryHost: ${IMAGE_REGISTRY_HOST}
