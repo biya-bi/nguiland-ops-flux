@@ -23,7 +23,7 @@ spec:
   values:
     fullnameOverride: forgejo-pat-provisioner
     forgejo:
-      url: http://${INTERNAL_IMAGE_REGISTRY_HOST}
+      url: http://${FORGEJO_HOST}
       adminSecret:
         namespace: ${ENVIRONMENT}
     dockerConfigSecret:
