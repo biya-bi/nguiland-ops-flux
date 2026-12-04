@@ -1,0 +1,70 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: inject-trusted-ca-bundle
+  annotations:
+    policies.kyverno.io/title: Inject Trusted CA Bundle
+    policies.kyverno.io/category: Security
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Automatically injects the trusted CA bundle into Pods
+      running in Capsule tenant namespaces.
+spec:
+  rules:
+    - name: inject-trusted-ca-bundle
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaceSelector:
+                matchExpressions:
+                  - key: capsule.clastix.io/tenant
+                    operator: Exists
+
+      mutate:
+        patchStrategicMerge:
+          spec:
+            volumes:
+              - name: platform-trusted-ca
+                configMap:
+                  name: trusted-ca
+                  items:
+                    - key: ca-certificates.crt
+                      path: ca-certificates.crt
+
+            containers:
+              - (name): "*"
+                env:
+                  - name: SSL_CERT_FILE
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: CURL_CA_BUNDLE
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: REQUESTS_CA_BUNDLE
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: NODE_EXTRA_CA_CERTS
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: GIT_SSL_CAINFO
+                    value: /var/run/platform-ca/ca-certificates.crt
+                volumeMounts:
+                  - name: platform-trusted-ca
+                    mountPath: /var/run/platform-ca
+                    readOnly: true
+
+            initContainers:
+              - (name): "*"
+                env:
+                  - name: SSL_CERT_FILE
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: CURL_CA_BUNDLE
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: REQUESTS_CA_BUNDLE
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: NODE_EXTRA_CA_CERTS
+                    value: /var/run/platform-ca/ca-certificates.crt
+                  - name: GIT_SSL_CAINFO
+                    value: /var/run/platform-ca/ca-certificates.crt
+                volumeMounts:
+                  - name: platform-trusted-ca
+                    mountPath: /var/run/platform-ca
+                    readOnly: true
