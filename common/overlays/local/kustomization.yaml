@@ -11,7 +11,6 @@ resources:
   - ../../oauth/keycloak/sync
   - ../../operators/cloudnative-pg/sync.yaml
   - ../../providers/nfs-ganesha
-  - ../../provisioners/forgejo-pat-provisioner/sync.yaml
   - ../../provisioners/forgejo-registry-provisioner/sync.yaml
   - ../../provisioners/keycloak-client-provisioner/sync.yaml
 
