@@ -7,6 +7,7 @@ data:
   ENVIRONMENT: prod
   IMAGE_REGISTRY_HOST: forgejo.nguiland.org
   IMAGE_REGISTRY_INSECURE: "false"
+  IMAGE_REGISTRY_SCHEME: https
   OCI_REGISTRY_INSECURE: "false"
   KEYCLOAK_HOST: keycloak.nguiland.org
   KEYCLOAK_PORT: "443"
