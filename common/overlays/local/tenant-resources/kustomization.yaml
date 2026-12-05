@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../base/tenant-resources
+  - trusted-ca.yaml
+
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/resources/0/rawItems/0/spec/certSecretRef
+        value:
+          name: trusted-ca
+    target:
+      group: capsule.clastix.io
+      version: v1beta2
+      kind: GlobalTenantResource
+      name: oci-registry

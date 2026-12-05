@@ -7,6 +7,9 @@ spec:
   isCA: true
   commonName: Root CA
   secretName: root-ca
+  secretTemplate:
+    labels:
+      trust.nguiland.org/source: root-ca
   duration: 8760h
   renewBefore: 720h
   privateKey:

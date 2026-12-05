@@ -1,0 +1,24 @@
+apiVersion: capsule.clastix.io/v1beta2
+kind: GlobalTenantResource
+metadata:
+  name: oci-registry
+spec:
+  tenantSelector:
+    matchLabels:
+      platform.nguiland.org/oci-registry: "true"
+
+  resyncPeriod: 10m
+
+  resources:
+    - rawItems:
+        - apiVersion: source.toolkit.fluxcd.io/v1
+          kind: HelmRepository
+          metadata:
+            name: oci-registry
+          spec:
+            type: oci
+            url: oci://${IMAGE_REGISTRY_HOST}
+            insecure: ${OCI_REGISTRY_INSECURE}
+            interval: 5m
+            secretRef:
+              name: forgejo-docker-config
