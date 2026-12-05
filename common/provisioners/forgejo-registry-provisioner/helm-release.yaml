@@ -2,13 +2,14 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: forgejo-registry-provisioner
-  namespace: ${ENVIRONMENT}
+  namespace: platform
 spec:
   releaseName: forgejo-registry-provisioner
   targetNamespace: platform
   interval: 10m
   dependsOn:
     - name: forgejo
+      namespace: ${ENVIRONMENT}
   chart:
     spec:
       chart: platform/charts/forgejo-registry-provisioner
@@ -16,7 +17,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: oci-registry
-        namespace: ${ENVIRONMENT}
+        namespace: platform
       interval: 10m
   install:
     remediation:

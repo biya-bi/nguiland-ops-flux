@@ -8,6 +8,7 @@ spec:
   timeout: 10m
   dependsOn:
     - name: forgejo
+    - name: oci-registry
     - name: teams-namespaces
   path: ./common/provisioners/forgejo-registry-provisioner
   prune: true

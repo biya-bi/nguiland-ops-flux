@@ -8,7 +8,7 @@ patches:
       - op: add
         path: /spec/certSecretRef
         value:
-          name: root-ca
+          name: trusted-ca
     target:
       group: source.toolkit.fluxcd.io
       version: v1
