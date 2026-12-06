@@ -6,7 +6,6 @@ metadata:
 spec:
   type: oci
   url: oci://${IMAGE_REGISTRY_HOST}
-  insecure: ${OCI_REGISTRY_INSECURE}
   interval: 5m
   secretRef:
     name: forgejo-docker-config
