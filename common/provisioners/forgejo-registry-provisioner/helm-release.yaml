@@ -9,7 +9,7 @@ spec:
   interval: 10m
   dependsOn:
     - name: forgejo
-      namespace: ${ENVIRONMENT}
+      namespace: platform
   chart:
     spec:
       chart: platform/charts/forgejo-registry-provisioner
@@ -37,7 +37,7 @@ spec:
         apiURL: ${FORGEJO_SCHEME}://${FORGEJO_HOST}
         administratorCredentialsSecret:
           name: forgejo-admin
-          namespace: ${ENVIRONMENT}
+          namespace: platform
       namespace:
         tenantKey: capsule.clastix.io/tenant
       registry:

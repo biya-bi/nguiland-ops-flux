@@ -11,7 +11,7 @@ data:
   KEYCLOAK_PORT: "443"
   KEYCLOAK_SCHEME: https
   SKIP_TLS: "false"
-  POSTGRES_HOST: postgres-rw.int
+  POSTGRES_HOST: postgres-rw.platform
   POSTGRES_PORT: "5432"
   FORGEJO_HOST: int-forgejo.nguiland.org
   FORGEJO_SCHEME: https

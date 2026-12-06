@@ -2,7 +2,7 @@ apiVersion: postgresql.cnpg.io/v1
 kind: DatabaseRole
 metadata:
   name: keycloak
-  namespace: ${ENVIRONMENT}
+  namespace: platform
 spec:
   cluster:
     name: postgres

@@ -1,0 +1,15 @@
+apiVersion: capsule.clastix.io/v1beta2
+kind: GlobalTenantResource
+metadata:
+  name: platform-root-ca
+spec:
+  resyncPeriod: 10m
+  resources:
+    - namespaceSelector:
+        matchLabels:
+          capsule.clastix.io/tenant: platform
+      namespacedItems:
+        - apiVersion: v1
+          kind: Secret
+          name: root-ca
+          namespace: ${ENVIRONMENT}

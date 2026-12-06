@@ -1,10 +1,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: forgejo-tls
-  namespace: ${ENVIRONMENT}
+  name: keycloak-tls
+  namespace: platform
 spec:
-  secretName: forgejo-tls
+  secretName: keycloak-tls
   duration: 8760h
   renewBefore: 720h
   privateKey:
@@ -12,8 +12,7 @@ spec:
     size: 256
     rotationPolicy: Always
   dnsNames:
-    - forgejo.127.0.0.1.nip.io
-    - host.docker.internal
+    - keycloak.127.0.0.1.nip.io
   usages:
     - digital signature
     - key encipherment

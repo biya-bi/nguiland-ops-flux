@@ -18,7 +18,13 @@ patches:
   - patch: |-
       - op: replace
         path: /spec/path
-        value: ./common/overlays/local/oauth/keycloak/server
+        value: ./common/overlays/local/certificates
+    target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: certificates
+  - patch: |-
       - op: add
         path: /spec/dependsOn/-
         value:

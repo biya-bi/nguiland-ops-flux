@@ -2,7 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: forgejo
-  namespace: ${ENVIRONMENT}
+  namespace: platform
 spec:
   interval: 30m
   chartRef:
@@ -60,10 +60,7 @@ spec:
               name: forgejo-postgres
               key: type
         - name: FORGEJO__DATABASE__HOST
-          valueFrom:
-            secretKeyRef:
-              name: forgejo-postgres
-              key: host
+          value: ${POSTGRES_HOST}
         - name: FORGEJO__DATABASE__NAME
           valueFrom:
             secretKeyRef:

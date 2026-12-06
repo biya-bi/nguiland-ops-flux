@@ -2,24 +2,25 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: keycloak-client-provisioner
-  namespace: ${ENVIRONMENT}
+  namespace: platform
 spec:
   interval: 1h
   releaseName: keycloak-client-provisioner
-  targetNamespace: ${ENVIRONMENT}
+  targetNamespace: platform
   chart:
     spec:
       chart: .
       sourceRef:
         kind: GitRepository
         name: keycloak-client-provisioner
+        namespace: ${ENVIRONMENT}
       interval: 1h
   install:
     createNamespace: true
   values:
     fullnameOverride: keycloak-client-provisioner
     keycloak:
-      url: http://keycloak-http
+      url: http://keycloak-http.platform
       adminRealm: master
       realm: applications
       adminSecret:
