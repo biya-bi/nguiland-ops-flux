@@ -46,6 +46,5 @@ spec:
             url: ${FORGEJO_SCHEME}://${FORGEJO_HOST}
           - id: image-registry-host
             url: ${IMAGE_REGISTRY_SCHEME}://${IMAGE_REGISTRY_HOST}
-        sharedOrganization: platform
         sharedReaderTeam: package-readers
         publisherTeam: package-publishers
