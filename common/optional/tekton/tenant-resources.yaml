@@ -6,6 +6,7 @@ metadata:
 spec:
   dependsOn:
     - name: tekton-triggers
+    - name: tekton-pruner
   interval: 10m
   path: ./tenant-resources
   prune: true
