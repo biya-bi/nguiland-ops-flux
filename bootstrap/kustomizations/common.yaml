@@ -6,7 +6,9 @@ metadata:
 spec:
   dependsOn:
     - name: core
+    - name: kyverno
   interval: 10m
+  retryInterval: 30s
   path: ./common/overlays/${ENVIRONMENT}
   prune: true
   sourceRef:
@@ -18,10 +20,6 @@ spec:
       kind: Deployment
       name: ingress-nginx-controller
       namespace: ${ENVIRONMENT}
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: kyverno-admission-controller
-      namespace: kyverno
   postBuild:
     substituteFrom:
       - kind: ConfigMap
