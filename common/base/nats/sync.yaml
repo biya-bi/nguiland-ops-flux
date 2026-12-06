@@ -6,6 +6,8 @@ metadata:
 spec:
   interval: 10m
   timeout: 10m
+  dependsOn:
+    - name: teams-namespaces
   path: ./common/base/nats
   prune: true
   wait: true
