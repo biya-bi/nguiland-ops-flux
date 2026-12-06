@@ -6,6 +6,7 @@ metadata:
 spec:
   interval: 10m
   dependsOn:
+    - name: tekton-namespaces
     - name: sops-age
   path: ./install
   prune: true

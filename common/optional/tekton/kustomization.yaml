@@ -4,6 +4,7 @@ resources:
   - catalog.yaml
   - git-repository.yaml
   - install.yaml
+  - namespaces.yaml
   - pruner.yaml
   - tenant-resources.yaml
   - triggers.yaml
