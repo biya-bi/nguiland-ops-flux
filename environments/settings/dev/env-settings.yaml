@@ -6,6 +6,7 @@ metadata:
 data:
   ENVIRONMENT: ${ENVIRONMENT}
   IMAGE_REGISTRY_HOST: dev-forgejo.nguiland.org
+  IMAGE_REGISTRY_PORT: "443"
   IMAGE_REGISTRY_SCHEME: https
   KEYCLOAK_HOST: dev-keycloak.nguiland.org
   KEYCLOAK_PORT: "443"

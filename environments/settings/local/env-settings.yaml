@@ -5,7 +5,8 @@ metadata:
   namespace: ${ENVIRONMENT}
 data:
   ENVIRONMENT: ${ENVIRONMENT}
-  IMAGE_REGISTRY_HOST: host.docker.internal:443
+  IMAGE_REGISTRY_HOST: host.docker.internal
+  IMAGE_REGISTRY_PORT: "443"
   IMAGE_REGISTRY_SCHEME: https
   KEYCLOAK_HOST: keycloak.127.0.0.1.nip.io
   KEYCLOAK_PORT: "443"
