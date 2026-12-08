@@ -5,7 +5,7 @@ metadata:
   namespace: ${ENVIRONMENT}
 spec:
   interval: 1m
-  path: ./common/oauth/keycloak/postgres
+  path: ./keycloak/postgres
   prune: true
   wait: true
   healthCheckExprs:
@@ -21,11 +21,6 @@ spec:
       current: "has(status.applied) && status.applied == true && has(status.observedGeneration) && status.observedGeneration == metadata.generation"
   sourceRef:
     kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    name: platform-releases
   dependsOn:
     - name: postgres
-  postBuild:
-    substituteFrom:
-      - kind: ConfigMap
-        name: env-settings

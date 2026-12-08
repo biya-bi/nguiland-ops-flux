@@ -1,22 +1,21 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: git-event-listener
+  name: forgejo-registry-provisioner-releases
   namespace: ${ENVIRONMENT}
 spec:
   interval: 10m
   timeout: 10m
   dependsOn:
+    - name: forgejo-releases
     - name: oci-registry
     - name: teams-namespaces
-    - name: git-events
-  path: ./common/base/git-event-listener
+  path: ./forgejo-registry-provisioner
   prune: true
   wait: true
   sourceRef:
     kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    name: platform-releases
   postBuild:
     substituteFrom:
       - kind: ConfigMap

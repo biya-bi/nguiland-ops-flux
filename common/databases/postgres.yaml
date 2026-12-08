@@ -1,18 +1,19 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cloudnative-pg
+  name: postgres
   namespace: ${ENVIRONMENT}
 spec:
   interval: 10m
-  path: ./common/operators/cloudnative-pg
+  path: ./postgres
   prune: true
   wait: true
   sourceRef:
     kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    name: platform-releases
   dependsOn:
+    - name: cloudnative-pg-releases
+    - name: platform-secrets
     - name: teams-namespaces
   postBuild:
     substituteFrom:

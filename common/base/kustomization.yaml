@@ -3,13 +3,16 @@ kind: Kustomization
 resources:
   - config-maps
   - crds
-  - git-event-listener/sync.yaml
+  - git-event-listener.yaml
   - git-events/sync.yaml
   - ingress-nginx
-  - nats/sync.yaml
-  - oci-registry/sync.yaml
+  - nats/releases.yaml
+  - nats/source.yaml
+  - oci-registry.yaml
+  - platform-releases.yaml
   - policies
   - projects
   - sops-age
+  - ssh-credentials/sync.yaml
   - teams
   - tenant-resources/sync.yaml

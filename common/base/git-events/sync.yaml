@@ -7,7 +7,7 @@ spec:
   interval: 10m
   timeout: 10m
   dependsOn:
-    - name: nats
+    - name: nats-releases
   path: ./common/base/git-events
   prune: true
   wait: true

@@ -1,18 +1,21 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../artifact-management/forgejo/sync.yaml
+  - ../../artifact-management/forgejo/releases.yaml
+  - ../../artifact-management/forgejo/source.yaml
   - ../../base
   - dns/coredns.yaml
   - ../../optional
   - ../../certificates/sync.yaml
-  - ../../databases/postgres/sync.yaml
+  - ../../databases/postgres.yaml
   - ../../discoverers/ingress-ip-discoverer
   - ../../oauth/keycloak/sync
-  - ../../operators/cloudnative-pg/sync.yaml
+  - ../../operators/cloudnative-pg/releases.yaml
+  - ../../operators/cloudnative-pg/source.yaml
   - ../../providers/nfs-ganesha
-  - ../../provisioners/forgejo-registry-provisioner/sync.yaml
-  - ../../provisioners/keycloak-client-provisioner/sync.yaml
+  - ../../provisioners/forgejo-registry-provisioner.yaml
+  - ../../provisioners/keycloak-client-provisioner/source.yaml
+  - ../../provisioners/keycloak-client-provisioner/releases.yaml
 
 patches:
   - patch: |-
@@ -33,11 +36,29 @@ patches:
       group: kustomize.toolkit.fluxcd.io
       version: v1
       kind: Kustomization
-      name: keycloak-server
+      name: keycloak-releases
   - patch: |-
-      - op: replace
-        path: /spec/path
-        value: ./common/overlays/local/artifact-management/forgejo
+      - op: add
+        path: /spec/patches
+        value:
+          - patch: |-
+              - op: add
+                path: /spec/values/ingress/hosts/-
+                value:
+                  host: host.docker.internal
+                  paths:
+                    - path: /
+                      pathType: Prefix
+                      port: http
+              - op: add
+                path: /spec/values/ingress/tls/0/hosts/-
+                value: host.docker.internal
+            target:
+              group: helm.toolkit.fluxcd.io
+              version: v2
+              kind: HelmRelease
+              name: forgejo
+              namespace: platform
       - op: add
         path: /spec/dependsOn/-
         value:
@@ -46,11 +67,22 @@ patches:
       group: kustomize.toolkit.fluxcd.io
       version: v1
       kind: Kustomization
-      name: forgejo
+      name: forgejo-releases
   - patch: |-
-      - op: replace
-        path: /spec/path
-        value: ./common/overlays/local/oci-registry
+      - op: add
+        path: /spec/patches
+        value:
+          - patch: |-
+              - op: add
+                path: /spec/certSecretRef
+                value:
+                  name: trusted-ca
+            target:
+              group: source.toolkit.fluxcd.io
+              version: v1
+              kind: HelmRepository
+              name: oci-registry
+              namespace: platform
     target:
       group: kustomize.toolkit.fluxcd.io
       version: v1

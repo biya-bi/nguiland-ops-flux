@@ -9,7 +9,7 @@ spec:
   dependsOn:
     - name: teams-namespaces
     - name: sops-age
-    - name: forgejo
+    - name: forgejo-releases
   path: ./common/base/tenant-resources
   prune: true
   wait: true
