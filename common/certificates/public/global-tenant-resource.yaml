@@ -1,0 +1,29 @@
+apiVersion: capsule.clastix.io/v1beta2
+kind: GlobalTenantResource
+metadata:
+  name: root-ca-public
+spec:
+  scope: None
+  resyncPeriod: 10m
+  resources:
+    - context:
+        resources:
+          - index: rootCa
+            apiVersion: v1
+            kind: Secret
+            namespace: pki
+            selector:
+              matchLabels:
+                trust.nguiland.org/source: root-ca
+      generators:
+        - missingKey: error
+          template: |
+            {{- $rootCa := index $.rootCa 0 }}
+            apiVersion: v1
+            kind: Secret
+            metadata:
+              name: root-ca-public
+              namespace: cert-manager
+            type: Opaque
+            data:
+              ca.crt: {{ index $rootCa.data "tls.crt" }}

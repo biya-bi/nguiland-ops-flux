@@ -24,6 +24,7 @@ spec:
   driftDetection:
     mode: enabled
   values:
+    clusterResourceNamespace: pki
     crds:
       enabled: true
     resources:

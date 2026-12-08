@@ -1,0 +1,12 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: pki
+  namespace: ${ENVIRONMENT}
+spec:
+  interval: 1m
+  ref:
+    branch: develop
+  secretRef:
+    name: ssh-credentials
+  url: ssh://github.com/nguiland/pki.git

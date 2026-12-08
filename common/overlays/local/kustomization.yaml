@@ -6,10 +6,10 @@ resources:
   - ../../base
   - dns/coredns.yaml
   - ../../optional
-  - ../../certificates/sync.yaml
-  - certificates/platform/certificates/sync.yaml
-  - certificates/platform/issuer/sync.yaml
-  - certificates/platform/root-ca/sync.yaml
+  - ../../certificates/public/sync.yaml
+  - ../../certificates/root-ca.yaml
+  - ../../certificates/platform.yaml
+  - ../../certificates/root-ca-issuer.yaml
   - ../../databases/postgres.yaml
   - ../../discoverers/ingress-ip-discoverer
   - ../../oauth/keycloak/sync
@@ -21,6 +21,56 @@ resources:
   - ../../provisioners/keycloak-client-provisioner/releases.yaml
 
 patches:
+  - patch: |-
+      - op: add
+        path: /spec/patches
+        value:
+          - patch: |-
+              - op: replace
+                path: /spec/values/app/trust/namespace
+                value: cert-manager
+            target:
+              group: helm.toolkit.fluxcd.io
+              version: v2
+              kind: HelmRelease
+              name: trust-manager
+              namespace: cert-manager
+    target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: trust-manager
+  - patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: root-ca-public
+    target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: trust-manager
+  - patch: |-
+      - op: add
+        path: /spec/patches
+        value:
+          - patch: |-
+              - op: replace
+                path: /spec/sources/1/secret/name
+                value: root-ca-public
+              - op: replace
+                path: /spec/sources/1/secret/key
+                value: ca.crt
+            target:
+              group: trust.cert-manager.io
+              version: v1alpha1
+              kind: Bundle
+              name: trusted-ca
+    target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: trusted-ca-bundle
   - patch: |-
       - op: add
         path: /spec/dependsOn/-

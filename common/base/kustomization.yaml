@@ -9,6 +9,7 @@ resources:
   - nats/releases.yaml
   - nats/source.yaml
   - oci-registry.yaml
+  - pki.yaml
   - platform-releases.yaml
   - policies
   - projects

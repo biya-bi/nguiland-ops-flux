@@ -1,14 +1,14 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: platform-root-ca
+  name: root-ca-public
   namespace: ${ENVIRONMENT}
 spec:
   interval: 10m
   dependsOn:
-    - name: certificates
-    - name: teams-namespaces
-  path: ./common/overlays/local/certificates/platform/root-ca
+    - name: root-ca
+    - name: capsule
+  path: ./common/certificates/public
   prune: true
   sourceRef:
     kind: GitRepository
@@ -17,13 +17,9 @@ spec:
   healthChecks:
     - apiVersion: capsule.clastix.io/v1beta2
       kind: GlobalTenantResource
-      name: platform-root-ca
+      name: root-ca-public
     - apiVersion: v1
       kind: Secret
-      name: root-ca
-      namespace: platform
-  timeout: 10m
-  postBuild:
-    substituteFrom:
-      - kind: ConfigMap
-        name: env-settings
+      name: root-ca-public
+      namespace: cert-manager
+  timeout: 5m

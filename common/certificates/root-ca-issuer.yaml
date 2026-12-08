@@ -1,0 +1,20 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: root-ca-issuer
+  namespace: ${ENVIRONMENT}
+spec:
+  interval: 10m
+  dependsOn:
+    - name: root-ca
+  path: ./issuer
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: pki
+    namespace: ${ENVIRONMENT}
+  healthChecks:
+    - apiVersion: cert-manager.io/v1
+      kind: ClusterIssuer
+      name: root-ca
+  timeout: 5m

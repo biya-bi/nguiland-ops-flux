@@ -14,7 +14,7 @@ spec:
           - index: rootCa
             apiVersion: v1
             kind: Secret
-            namespace: ${ENVIRONMENT}
+            namespace: pki
             selector:
               matchLabels:
                 trust.nguiland.org/source: root-ca
