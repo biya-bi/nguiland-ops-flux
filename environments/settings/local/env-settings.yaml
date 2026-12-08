@@ -2,9 +2,9 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: env-settings
-  namespace: local
+  namespace: ${ENVIRONMENT}
 data:
-  ENVIRONMENT: local
+  ENVIRONMENT: ${ENVIRONMENT}
   IMAGE_REGISTRY_HOST: host.docker.internal:443
   IMAGE_REGISTRY_SCHEME: https
   KEYCLOAK_HOST: keycloak.127.0.0.1.nip.io

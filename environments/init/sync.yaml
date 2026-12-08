@@ -1,0 +1,19 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: init
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: settings
+      namespace: flux-system
+  interval: 10m
+  path: ./environments/init
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  postBuild:
+    substitute:
+      ENVIRONMENT: ${ENVIRONMENT}
+      BOOTSTRAP_PATH: ${BOOTSTRAP_PATH}

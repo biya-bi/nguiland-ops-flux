@@ -2,15 +2,19 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: bootstrap
-  namespace: dev
+  namespace: ${ENVIRONMENT}
 spec:
+  dependsOn:
+    - name: settings
+      namespace: flux-system
   interval: 10m
-  path: ./bootstrap
+  path: ${BOOTSTRAP_PATH}
   prune: true
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   postBuild:
-    substitute:
-      ENVIRONMENT: dev
+    substituteFrom:
+      - kind: ConfigMap
+        name: env-settings

@@ -2,9 +2,9 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: env-settings
-  namespace: dev
+  namespace: ${ENVIRONMENT}
 data:
-  ENVIRONMENT: dev
+  ENVIRONMENT: ${ENVIRONMENT}
   IMAGE_REGISTRY_HOST: dev-forgejo.nguiland.org
   IMAGE_REGISTRY_SCHEME: https
   KEYCLOAK_HOST: dev-keycloak.nguiland.org
