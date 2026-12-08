@@ -7,6 +7,9 @@ resources:
   - dns/coredns.yaml
   - ../../optional
   - ../../certificates/sync.yaml
+  - certificates/platform/certificates/sync.yaml
+  - certificates/platform/issuer/sync.yaml
+  - certificates/platform/root-ca/sync.yaml
   - ../../databases/postgres.yaml
   - ../../discoverers/ingress-ip-discoverer
   - ../../oauth/keycloak/sync
@@ -19,19 +22,10 @@ resources:
 
 patches:
   - patch: |-
-      - op: replace
-        path: /spec/path
-        value: ./common/overlays/local/certificates
-    target:
-      group: kustomize.toolkit.fluxcd.io
-      version: v1
-      kind: Kustomization
-      name: certificates
-  - patch: |-
       - op: add
         path: /spec/dependsOn/-
         value:
-          name: certificates
+          name: platform-certificates
     target:
       group: kustomize.toolkit.fluxcd.io
       version: v1
@@ -62,7 +56,7 @@ patches:
       - op: add
         path: /spec/dependsOn/-
         value:
-          name: certificates
+          name: platform-certificates
     target:
       group: kustomize.toolkit.fluxcd.io
       version: v1
