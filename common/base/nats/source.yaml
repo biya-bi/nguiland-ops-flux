@@ -8,7 +8,7 @@ spec:
   timeout: 10m
   dependsOn:
     - name: teams-namespaces
-  path: ./nats/source
+  path: ./sources/nats
   prune: true
   wait: true
   sourceRef:

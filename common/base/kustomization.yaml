@@ -6,7 +6,8 @@ resources:
   - git-event-listener.yaml
   - git-events/sync.yaml
   - ingress-nginx
-  - nats/releases.yaml
+  - nats/nack-releases.yaml
+  - nats/nats-releases.yaml
   - nats/source.yaml
   - oci-registry.yaml
   - pki.yaml
