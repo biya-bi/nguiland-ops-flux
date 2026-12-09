@@ -21,6 +21,8 @@ spec:
                 matchExpressions:
                   - key: capsule.clastix.io/tenant
                     operator: Exists
+              operations:
+                - CREATE
 
       mutate:
         patchStrategicMerge:
