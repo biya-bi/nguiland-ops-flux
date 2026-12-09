@@ -1,16 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../artifact-management/forgejo/releases.yaml
-  - ../../artifact-management/forgejo/source.yaml
+  - ../../base/platform/releases/forgejo
   - ../../base
   - ../../optional
-  - ../../databases/postgres.yaml
+  - ../../base/platform/releases/postgres
   - ../../discoverers/ingress-ip-discoverer
-  - ../../oauth/keycloak/sync
-  - ../../operators/cloudnative-pg/releases.yaml
-  - ../../operators/cloudnative-pg/source.yaml
+  - ../../base/platform/releases/keycloak
+  - ../../base/platform/releases/cloudnative-pg
+  - ../../base/platform/releases/keycloak-client-provisioner
   - ../../providers/nfs-ganesha
-  - ../../provisioners/forgejo-registry-provisioner.yaml
-  - ../../provisioners/keycloak-client-provisioner/source.yaml
-  - ../../provisioners/keycloak-client-provisioner/releases.yaml
+  - ../../base/platform/releases/forgejo-registry-provisioner
