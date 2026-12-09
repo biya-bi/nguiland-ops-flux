@@ -12,6 +12,7 @@ resources:
   - oci-registry.yaml
   - pki.yaml
   - platform-releases.yaml
+  - platform
   - policies
   - projects
   - sops-age

@@ -4,4 +4,3 @@ resources:
   - env-settings.yaml
   - maven-settings.yaml
   - oci-registry.yaml
-  - sops-age.yaml
