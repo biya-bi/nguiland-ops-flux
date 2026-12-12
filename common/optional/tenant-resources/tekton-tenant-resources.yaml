@@ -37,6 +37,9 @@ spec:
           data:
             ns-config: |
               ttlSecondsAfterFinished: 3600
+    - policy:
+        protect: false
+      rawItems:
         - apiVersion: v1
           kind: PersistentVolumeClaim
           metadata:
