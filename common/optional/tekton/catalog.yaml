@@ -7,6 +7,7 @@ spec:
   dependsOn:
     - name: tekton-install
   interval: 10m
+  retryInterval: 1m
   path: ./catalog
   prune: true
   sourceRef:

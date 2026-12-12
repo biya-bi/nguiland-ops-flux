@@ -5,6 +5,7 @@ metadata:
   namespace: ${ENVIRONMENT}
 spec:
   interval: 10m
+  retryInterval: 1m
   dependsOn:
     - name: cert-manager
   path: ./core/base/capsule
