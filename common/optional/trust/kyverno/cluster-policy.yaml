@@ -28,7 +28,7 @@ spec:
         patchStrategicMerge:
           spec:
             volumes:
-              - name: platform-trusted-ca
+              - name: trusted-ca
                 configMap:
                   name: trusted-ca
                   items:
@@ -39,34 +39,34 @@ spec:
               - (name): "*"
                 env:
                   - name: SSL_CERT_FILE
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: CURL_CA_BUNDLE
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: REQUESTS_CA_BUNDLE
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: NODE_EXTRA_CA_CERTS
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: GIT_SSL_CAINFO
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                 volumeMounts:
-                  - name: platform-trusted-ca
-                    mountPath: /var/run/platform-ca
+                  - name: trusted-ca
+                    mountPath: /var/run/trusted-ca
                     readOnly: true
 
             initContainers:
               - (name): "*"
                 env:
                   - name: SSL_CERT_FILE
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: CURL_CA_BUNDLE
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: REQUESTS_CA_BUNDLE
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: NODE_EXTRA_CA_CERTS
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                   - name: GIT_SSL_CAINFO
-                    value: /var/run/platform-ca/ca-certificates.crt
+                    value: /var/run/trusted-ca/ca-certificates.crt
                 volumeMounts:
-                  - name: platform-trusted-ca
-                    mountPath: /var/run/platform-ca
+                  - name: trusted-ca
+                    mountPath: /var/run/trusted-ca
                     readOnly: true
