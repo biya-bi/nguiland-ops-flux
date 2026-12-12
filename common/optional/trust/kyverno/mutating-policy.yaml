@@ -1,0 +1,92 @@
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  name: inject-trusted-ca-bundle
+  annotations:
+    policies.kyverno.io/title: Inject Trusted CA Bundle
+    policies.kyverno.io/category: Security
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Automatically injects the trusted CA bundle into Pods running in Capsule tenant namespaces.
+spec:
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: capsule.clastix.io/tenant
+          operator: Exists
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  autogen:
+    podControllers:
+      controllers: [deployments, daemonsets, statefulsets, jobs, cronjobs]
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{
+            spec: Object.spec{
+              volumes: has(object.spec.volumes)
+                ? (object.spec.volumes.exists(volume, volume.name == "platform-trusted-ca")
+                    ? object.spec.volumes
+                    : object.spec.volumes + [Object.spec.volumes{
+                    name: "platform-trusted-ca",
+                    configMap: Object.spec.volumes.configMap{
+                      name: "trusted-ca",
+                      items: [Object.spec.volumes.configMap.items{key: "ca-certificates.crt", path: "ca-certificates.crt"}]
+                    }
+                  }])
+                : [Object.spec.volumes{
+                    name: "platform-trusted-ca",
+                    configMap: Object.spec.volumes.configMap{
+                      name: "trusted-ca",
+                      items: [Object.spec.volumes.configMap.items{key: "ca-certificates.crt", path: "ca-certificates.crt"}]
+                    }
+                  }],
+              containers: object.spec.containers.map(container, Object.spec.containers{
+                name: container.name,
+                env: (has(container.env) ? container.env.filter(variable, !(variable.name in ["SSL_CERT_FILE", "CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE", "NODE_EXTRA_CA_CERTS", "GIT_SSL_CAINFO"])) : []) + [
+                  Object.spec.containers.env{name: "SSL_CERT_FILE", value: "/var/run/platform-ca/ca-certificates.crt"},
+                  Object.spec.containers.env{name: "CURL_CA_BUNDLE", value: "/var/run/platform-ca/ca-certificates.crt"},
+                  Object.spec.containers.env{name: "REQUESTS_CA_BUNDLE", value: "/var/run/platform-ca/ca-certificates.crt"},
+                  Object.spec.containers.env{name: "NODE_EXTRA_CA_CERTS", value: "/var/run/platform-ca/ca-certificates.crt"},
+                  Object.spec.containers.env{name: "GIT_SSL_CAINFO", value: "/var/run/platform-ca/ca-certificates.crt"}
+                ],
+                volumeMounts: (has(container.volumeMounts) ? container.volumeMounts.filter(mount, mount.name != "platform-trusted-ca") : []) + [
+                  Object.spec.containers.volumeMounts{
+                    name: "platform-trusted-ca",
+                    mountPath: "/var/run/platform-ca",
+                    readOnly: true
+                  }
+                ]
+              })
+            }
+          }
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          has(object.spec.initContainers)
+            ? Object{
+                spec: Object.spec{
+                  initContainers: object.spec.initContainers.map(container, Object.spec.initContainers{
+                    name: container.name,
+                    env: (has(container.env) ? container.env.filter(variable, !(variable.name in ["SSL_CERT_FILE", "CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE", "NODE_EXTRA_CA_CERTS", "GIT_SSL_CAINFO"])) : []) + [
+                      Object.spec.initContainers.env{name: "SSL_CERT_FILE", value: "/var/run/platform-ca/ca-certificates.crt"},
+                      Object.spec.initContainers.env{name: "CURL_CA_BUNDLE", value: "/var/run/platform-ca/ca-certificates.crt"},
+                      Object.spec.initContainers.env{name: "REQUESTS_CA_BUNDLE", value: "/var/run/platform-ca/ca-certificates.crt"},
+                      Object.spec.initContainers.env{name: "NODE_EXTRA_CA_CERTS", value: "/var/run/platform-ca/ca-certificates.crt"},
+                      Object.spec.initContainers.env{name: "GIT_SSL_CAINFO", value: "/var/run/platform-ca/ca-certificates.crt"}
+                    ],
+                    volumeMounts: (has(container.volumeMounts) ? container.volumeMounts.filter(mount, mount.name != "platform-trusted-ca") : []) + [
+                      Object.spec.initContainers.volumeMounts{
+                        name: "platform-trusted-ca",
+                        mountPath: "/var/run/platform-ca",
+                        readOnly: true
+                      }
+                    ]
+                  })
+                }
+              }
+            : Object{}
